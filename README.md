@@ -15,9 +15,10 @@ The API will be available at `http://localhost:8000`. Interactive docs at `http:
 | Method | Path          | Description          |
 |--------|---------------|-----------------------|
 | GET    | `/health`     | Health check          |
-| GET    | `/notes`      | List notes (optional `?tag=` filter) |
+| GET    | `/notes`      | List notes (optional `?tag=`, `?limit=`, `?offset=`) |
 | POST   | `/notes`      | Create a note         |
 | GET    | `/notes/{id}` | Get a single note     |
+| PATCH  | `/notes/{id}` | Partially update a note |
 | DELETE | `/notes/{id}` | Delete a note         |
 
 ## Run locally without Docker
