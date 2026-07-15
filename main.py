@@ -31,11 +31,12 @@ def health():
 
 
 @app.get("/notes", response_model=list[Note])
-def list_notes(tag: str | None = None):
+def list_notes(tag: str | None = None, limit: int = 50, offset: int = 0):
     values = list(_notes.values())
     if tag:
         values = [n for n in values if tag in n.tags]
-    return sorted(values, key=lambda n: n.created_at, reverse=True)
+    values = sorted(values, key=lambda n: n.created_at, reverse=True)
+    return values[offset : offset + limit]
 
 
 @app.post("/notes", response_model=Note, status_code=201)
