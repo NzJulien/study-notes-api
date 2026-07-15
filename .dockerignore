@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.git
+.github
+.env
+test_main.py
+requirements-dev.txt
+README.md
