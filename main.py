@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
@@ -40,7 +40,7 @@ def list_notes(tag: str | None = None):
 
 @app.post("/notes", response_model=Note, status_code=201)
 def create_note(note: NoteIn):
-    new_note = Note(id=str(uuid4()), created_at=datetime.utcnow(), **note.model_dump())
+    new_note = Note(id=str(uuid4()), created_at=datetime.now(timezone.utc), **note.model_dump())
     _notes[new_note.id] = new_note
     return new_note
 
